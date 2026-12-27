@@ -1,0 +1,67 @@
+name: Release
+on:
+  push:
+    tags: ['v*']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    env:
+      OVERHEAD_SERVER: ${{ vars.OVERHEAD_SERVER }}
+      OVERHEAD_CONTACT: ${{ vars.OVERHEAD_CONTACT }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 24, cache: npm, cache-dependency-path: ui/package-lock.json }
+      - run: sudo apt-get update && sudo apt-get install -y mingw-w64 nsis
+      - run: rustup target add x86_64-pc-windows-gnu
+      - run: npm --prefix ui ci
+      - run: npm --prefix ui test
+      - run: npm --prefix ui run build
+      - run: cargo build --release --locked -p overhead --target x86_64-pc-windows-gnu
+      - run: mkdir -p dist && makensis -V2 installer/overhead.nsi
+      - run: sha256sum Overhead-Setup.exe > SHA256.txt
+        working-directory: dist
+      - uses: actions/upload-artifact@v4
+        with: { name: setup, path: dist/, if-no-files-found: error }
+
+  try:
+    needs: build
+    runs-on: windows-latest
+    defaults:
+      run: { shell: pwsh }
+    steps:
+      - uses: actions/download-artifact@v4
+        with: { name: setup }
+      - name: Install, start, update and remove
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $program = "$env:LOCALAPPDATA\Programs\Overhead\Overhead.exe"
+          function Setup($file, $arguments) {
+            $run = Start-Process $file -ArgumentList $arguments -Wait -PassThru
+            if ($run.ExitCode -ne 0) { throw "$file $arguments ended with $($run.ExitCode)" }
+          }
+          Setup .\Overhead-Setup.exe '/S'
+          Start-Process $program
+          Start-Sleep 8
+          if (-not (Get-Process Overhead -ErrorAction SilentlyContinue)) { throw 'Overhead does not stay open' }
+          Setup .\Overhead-Setup.exe '/S'
+          Setup "$env:LOCALAPPDATA\Programs\Overhead\Uninstall.exe" '/S'
+          for ($i = 0; (Test-Path $program) -and $i -lt 40; $i++) { Start-Sleep 0.5 }
+          if (Test-Path $program) { throw 'The program is still there' }
+
+  publish:
+    if: startsWith(github.ref, 'refs/tags/v')
+    needs: try
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: { name: setup, path: dist }
+      - run: awk -v v="## ${GITHUB_REF_NAME#v}" '$0 == v {on = 1; next} /^## / {on = 0} on' CHANGELOG.md > notes.md
+      - run: gh release create "$GITHUB_REF_NAME" dist/Overhead-Setup.exe dist/SHA256.txt --title "Overhead ${GITHUB_REF_NAME#v}" --notes-file notes.md
+        env: { GH_TOKEN: "${{ github.token }}" }

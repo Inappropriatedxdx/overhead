@@ -1,0 +1,123 @@
+import { fix, step, type Lesson } from './write.ts'
+
+export const GAMES: Lesson[] = [
+  {
+    id: 'valorant-secure', topic: 'games', minutes: 15, games: ['valorant'], words: 'valorant van 9001 9003 9090 restriction secure boot avvio protetto tpm vanguard error errore non parte',
+    title: ['VALORANT asks for Secure Boot or TPM', 'VALORANT chiede Secure Boot o TPM'], gain: ['Fixes VAN 9001, VAN 9003 and VAN: RESTRICTION.', 'Risolve VAN 9001, VAN 9003 e VAN: RESTRICTION.'],
+    steps: [
+      step('Read what it asks for', 'The message names the missing part: TPM 2.0, Secure Boot or both. Change only that.', 'Leggi cosa chiede', 'Il messaggio dice cosa manca: TPM 2.0, Secure Boot o entrambi. Cambia solo quello.'),
+      step('Check the BIOS mode first', 'In System Information, BIOS Mode must say UEFI. If it says Legacy, stop and read the note below: going on would stop Windows from starting.', 'Prima controlla la modalità BIOS', 'In System Information, la voce Modalità BIOS deve dire UEFI. Se dice Legacy fermati e leggi la nota in fondo: andando avanti Windows non partirebbe più.', 'msinfo32.exe'),
+      step('Check the TPM', 'The window must say it is ready for use, version 2.0. If so, leave it alone.', 'Controlla il TPM', 'La finestra deve dire che è pronto per l’uso, versione 2.0. Se è così, non toccarlo.', 'tpm.msc'),
+      step('Have your BitLocker key ready', 'Windows can ask for it after these changes. You find it in your Microsoft account.', 'Tieni pronta la chiave BitLocker', 'Windows può chiederla dopo queste modifiche. La trovi nel tuo account Microsoft.', 'https://aka.ms/myrecoverykey'),
+      step('Enter the BIOS from Windows', 'Next to Advanced startup press Restart now. Then Troubleshoot, Advanced options, UEFI Firmware Settings. Take a photo of this page first.', 'Entra nel BIOS da Windows', 'Accanto ad Avvio avanzato premi Riavvia ora. Poi Risoluzione dei problemi, Opzioni avanzate, Impostazioni firmware UEFI. Prima fai una foto a questa pagina.', 'ms-settings:recovery'),
+      step('Turn on what was missing', 'TPM is called fTPM on AMD and PTT on Intel, usually under Security or Advanced. For Secure Boot, open Boot, turn CSM off and set Secure Boot to Enabled.', 'Attiva quello che mancava', 'Il TPM si chiama fTPM su AMD e PTT su Intel, di solito sotto Security o Advanced. Per Secure Boot apri Boot, disattiva CSM e metti Secure Boot su Enabled.'),
+      step('Save with F10 and check', 'Back in Windows, Secure Boot State must say On.', 'Salva con F10 e controlla', 'Tornato in Windows, Stato avvio protetto deve dire Attivato.', 'msinfo32.exe'),
+    ],
+    help: [
+      fix('BIOS Mode says Legacy', 'The disk has to be converted from MBR to GPT before anything else. It cannot be undone, so back up your files first. The Riot guide linked here shows each command.', 'Modalità BIOS dice Legacy', 'Il disco va convertito da MBR a GPT prima di tutto il resto. Non si torna indietro, quindi fai prima un backup. La guida di Riot collegata qui mostra ogni comando.'),
+      fix('Secure Boot is grey', 'Look for Restore Factory Keys or Install Default Secure Boot Keys, then turn it on. This can make Windows ask for the BitLocker key.', 'Secure Boot è grigio', 'Cerca Restore Factory Keys o Install Default Secure Boot Keys, poi attivalo. Windows può chiederti la chiave BitLocker.'),
+      fix('It is on, but the error stays', 'An old BIOS can say On and still fail the check. Update the BIOS.', 'È attivo ma l’errore resta', 'Un BIOS vecchio può dire attivo e non superare il controllo. Aggiorna il BIOS.'),
+    ],
+    source: ['Riot Games', 'https://support.riotgames.com/en-us/riot/client/secure-boot-guide'],
+  },
+  {
+    id: 'valorant-fps', topic: 'games', minutes: 10, games: ['valorant'], words: 'valorant fps low bassi pochi cpu multithreaded reflex settings impostazioni',
+    title: ['VALORANT runs below what your PC can do', 'VALORANT va meno di quanto potrebbe'], gain: ['This game leans on the CPU and the memory, much less on the graphics card.', 'Questo gioco pesa su CPU e memoria, molto meno sulla scheda video.'],
+    steps: [
+      step('Check the memory speed', 'In System, Check. Slow memory is the most common reason here.', 'Controlla la velocità della RAM', 'In Sistema, Controllo. La memoria lenta è la causa più comune.'),
+      step('Turn on multithreaded rendering', 'Settings, Video, Graphics Quality. If the line is missing, your CPU has too few cores for it.', 'Attiva il rendering multithread', 'Impostazioni, Video, Qualità grafica. Se la voce manca, la CPU ha troppo pochi core.'),
+      step('Set Reflex to On + Boost', 'Settings, Video, General. Only on NVIDIA cards.', 'Metti Reflex su Attivo + Boost', 'Impostazioni, Video, Generale. Solo con schede NVIDIA.'),
+      step('Give it high priority', 'In Games, open VALORANT and turn on High CPU priority. Then restart the game.', 'Dagli priorità alta', 'In Giochi apri VALORANT e attiva Priorità CPU alta. Poi riavvia il gioco.'),
+      step('Close the browser', 'Videos in the background take exactly the CPU that this game needs.', 'Chiudi il browser', 'I video in background usano proprio la CPU che serve a questo gioco.'),
+      step('Compare in the Range', 'Measure before and after in the same spot. In a match the FPS change with every fight.', 'Confronta nel Poligono', 'Misura prima e dopo nello stesso punto. In partita gli FPS cambiano a ogni scontro.'),
+    ],
+  },
+  {
+    id: 'overwatch-limit', topic: 'games', minutes: 5, games: ['overwatch'], words: 'overwatch ow2 fps limit cap stuck 60 bloccato limite vsync',
+    title: ['Overwatch is stuck at a low FPS', 'Overwatch è bloccato a pochi FPS'], gain: ['Takes off the limits that hide what your PC can do.', 'Toglie i limiti che nascondono quello che il PC può fare.'],
+    steps: [
+      step('Look in a match, not in the menu', 'The menus always stop at 60 FPS and nothing changes that. Use the Practice Range.', 'Guarda in partita, non nel menu', 'I menu si fermano sempre a 60 FPS e non si può cambiare. Usa il Campo di addestramento.'),
+      step('Raise the limit', 'Options, Video, Limit FPS: choose Custom and move Frame Rate Cap up.', 'Alza il limite', 'Opzioni, Video, Limita FPS: scegli Personalizzato e alza il limite.'),
+      step('Turn VSync off', 'It is on the same page.', 'Disattiva VSync', 'È nella stessa pagina.'),
+      step('Check the screen', 'On the same page, choose the resolution with your highest number in brackets, such as 144 or 240.', 'Controlla lo schermo', 'Nella stessa pagina scegli la risoluzione con il numero più alto tra parentesi, per esempio 144 o 240.'),
+      step('Reset the game options', 'In Battle.net press the gear next to Play, Game Settings, Reset In-Game Options. Your key bindings go back to default too, so write them down.', 'Azzera le opzioni del gioco', 'In Battle.net premi l’ingranaggio accanto a Gioca, Impostazioni di gioco, Ripristina opzioni di gioco. Anche i tasti tornano predefiniti, quindi segnateli.'),
+    ],
+    help: [fix('Still low on every setting', 'Look for heat: a hot PC slows itself down. The guide about cooling is under BIOS and parts.', 'Ancora bassi con ogni impostazione', 'Controlla il calore: un PC caldo rallenta da solo. La guida sul raffreddamento è in BIOS e componenti.')],
+    source: ['Blizzard', 'https://eu.support.blizzard.com/en/article/320957'],
+  },
+  {
+    id: 'fivem-cache', topic: 'games', minutes: 5, games: ['fivem'], words: 'fivem cache clear pulire svuotare loading caricamento infinito server',
+    title: ['Clear the FiveM cache the right way', 'Svuotare bene la cache di FiveM'], gain: ['Helps with endless loading, missing objects and crashes after a server update.', 'Aiuta con caricamenti infiniti, oggetti mancanti e crash dopo un aggiornamento del server.'],
+    steps: [
+      step('Close FiveM', 'Check in Task Manager that no FiveM line is left.', 'Chiudi FiveM', 'Controlla in Gestione attività che non resti nessuna voce FiveM.'),
+      step('Open its data folder', 'It is FiveM Application Data, then data.', 'Apri la cartella dei dati', 'È FiveM Application Data, poi data.', 'folder:fivem'),
+      step('Delete server-cache-priv', 'It holds what you downloaded from servers. It comes back at the next visit.', 'Elimina server-cache-priv', 'Contiene quello che hai scaricato dai server. Torna alla prossima visita.'),
+      step('Clean cache, but only two folders', 'Inside cache delete browser and subprocess. Leave the folder called game.', 'Pulisci cache, ma solo due cartelle', 'Dentro cache elimina browser e subprocess. Lascia la cartella game.'),
+      step('Leave game-storage alone', 'It holds large game files. Deleting it only means downloading them again.', 'Non toccare game-storage', 'Contiene file di gioco pesanti. Eliminarla vuol dire solo riscaricarli.'),
+      step('Start and wait', 'The first start and the first visit to each server take longer. That is normal, so do not do this every day.', 'Avvia e aspetta', 'Il primo avvio e la prima visita a ogni server sono più lenti. È normale, quindi non farlo ogni giorno.'),
+    ],
+    help: [fix('It did not help', 'Delete nui-storage too. It keeps what server menus saved on your PC, such as phone settings, so you lose those.', 'Non è servito', 'Elimina anche nui-storage. Tiene quello che i menu dei server salvano sul PC, come le impostazioni del telefono, quindi quelle si perdono.')],
+    source: ['Shockbyte', 'https://shockbyte.com/help/knowledgebase/articles/how-to-clear-the-cache-on-your-fivem-client'],
+  },
+  {
+    id: 'fivem-textures', topic: 'games', minutes: 5, games: ['fivem'], words: 'fivem texture loss textures missing mancanti buildings palazzi strade spariscono budget',
+    title: ['Textures vanish in FiveM', 'In FiveM spariscono le texture'], gain: ['Roads and buildings stop turning into blurry blocks.', 'Strade e palazzi smettono di diventare blocchi sfocati.'],
+    steps: [
+      step('Raise the texture budget a little', 'Esc, Settings, Graphics, Extended Texture Budget. Two or three steps at a time, not to the maximum.', 'Alza un po’ il budget texture', 'Esc, Impostazioni, Grafica, Extended Texture Budget. Due o tre tacche alla volta, non al massimo.'),
+      step('Watch the video memory bar', 'It is on the same page. Keep it below red.', 'Guarda la barra della memoria video', 'È nella stessa pagina. Tienila sotto il rosso.'),
+      step('Lower texture quality by one step', 'With 6 GB of video memory or less, Normal is the right choice on servers full of custom cars.', 'Abbassa di uno la qualità texture', 'Con 6 GB di memoria video o meno, Normale è la scelta giusta sui server pieni di auto custom.'),
+      step('Turn off two extras', 'High Detail Streaming While Flying and Extended Distance Scaling, both under Advanced Graphics.', 'Disattiva due extra', 'Streaming ad alta definizione in volo e Scala distanza estesa, in Grafica avanzata.'),
+      step('Try another server', 'If it happens on one server only, its cars or clothes are too heavy. Tell its staff.', 'Prova un altro server', 'Se succede solo su un server, le sue auto o i suoi vestiti sono troppo pesanti. Dillo allo staff.'),
+    ],
+    source: ['Cfx.re forum', 'https://forum.cfx.re/t/unknown-texture-loss/5391446'],
+  },
+  {
+    id: 'fivem-crash', topic: 'games', minutes: 15, games: ['fivem'], words: 'fivem crash crasha chiude errore error plugins reshade antivirus',
+    title: ['FiveM keeps crashing', 'FiveM continua a crashare'], gain: ['Finds out if it is your PC, a mod or the server.', 'Capisci se è il PC, una mod o il server.'],
+    steps: [
+      step('Write down the crash name', 'The three words in the error window, such as alaska-table-asparagus, are its name. Search for them on the Cfx.re forum.', 'Segna il nome del crash', 'Le tre parole nella finestra di errore, per esempio alaska-table-asparagus, sono il suo nome. Cercale sul forum Cfx.re.'),
+      step('Try a different server', 'If it does not crash there, the first server is the cause. Its owner has to fix it.', 'Prova un altro server', 'Se lì non crasha, la causa è il primo server. Deve sistemarla chi lo gestisce.'),
+      step('Move your plugins away', 'In FiveM Application Data, move what is inside plugins and mods to your desktop. ReShade and graphics packs are frequent causes.', 'Sposta i plugin', 'In FiveM Application Data sposta sul desktop quello che c’è in plugins e mods. ReShade e pacchetti grafici sono cause frequenti.', 'folder:fivem'),
+      step('Clear the cache', 'Follow the FiveM cache guide.', 'Svuota la cache', 'Segui la guida sulla cache di FiveM.'),
+      step('Check the GTA V files', 'In Steam, Epic Games or the Rockstar launcher, verify the files. FiveM uses them.', 'Controlla i file di GTA V', 'In Steam, Epic Games o Rockstar Launcher verifica i file. FiveM usa quelli.'),
+      step('Take off any overclock', 'In Lab, Overclock, press reset. GTA V often reacts to it before other games.', 'Togli l’overclock', 'In Lab, Overclock, ripristina i valori. GTA V spesso lo sente prima degli altri giochi.'),
+    ],
+    source: ['Cfx.re', 'https://docs.fivem.net/docs/support/client-issues/'],
+  },
+  {
+    id: 'fivem-fps', topic: 'games', minutes: 10, games: ['fivem'], words: 'fivem fps low bassi lag lagga settings impostazioni grafica gta city',
+    title: ['More FPS in FiveM', 'Più FPS in FiveM'], gain: ['The big gains come from four settings and from the server you choose.', 'I guadagni grossi vengono da quattro impostazioni e dal server che scegli.'],
+    steps: [
+      step('See your numbers', 'Press F8, type cl_drawperf true and press Enter. You see FPS, ping, CPU and GPU.', 'Guarda i tuoi numeri', 'Premi F8, scrivi cl_drawperf true e premi Invio. Vedi FPS, ping, CPU e GPU.'),
+      step('Turn MSAA off', 'It is the most expensive setting. FXAA costs almost nothing.', 'Disattiva MSAA', 'È l’impostazione più costosa. FXAA non costa quasi nulla.'),
+      step('Set grass to Normal', 'You notice it most outside the city.', 'Metti l’erba su Normale', 'Si sente soprattutto fuori città.'),
+      step('Lower the city load', 'Population Density and Distance Scaling to half. This helps the CPU.', 'Alleggerisci la città', 'Densità popolazione e Scala distanza a metà. Aiuta la CPU.'),
+      step('Set Extended Distance Scaling to 0', 'Under Advanced Graphics.', 'Metti Scala distanza estesa a 0', 'In Grafica avanzata.'),
+      step('Compare two servers', 'Stand in the same place on both. A big difference is the work of their scripts, and no setting on your side can remove it.', 'Confronta due server', 'Mettiti nello stesso posto su entrambi. Una grossa differenza dipende dai loro script, e nessuna tua impostazione può toglierla.'),
+    ],
+  },
+  {
+    id: 'cs2-fps', topic: 'games', minutes: 10, games: ['cs2'], words: 'counter strike cs2 csgo fps smooth fluido msaa benchmark drops cali',
+    title: ['A steadier Counter-Strike 2', 'Counter-Strike 2 più stabile'], gain: ['Fewer drops in smokes and fights.', 'Meno cali nei fumogeni e negli scontri.'],
+    steps: [
+      step('Use exclusive fullscreen', 'Settings, Video, Display Mode: Fullscreen, with your highest refresh rate.', 'Usa lo schermo intero', 'Impostazioni, Video, Modalità schermo: Schermo intero, con la frequenza più alta.'),
+      step('Set MSAA to 2x or CMAA2', '8x costs a lot. CMAA2 is the lightest that still smooths edges.', 'Metti MSAA 2x o CMAA2', '8x costa molto. CMAA2 è il più leggero che ammorbidisce ancora i bordi.'),
+      step('Lower shaders, particles and occlusion', 'Shader Detail Low, Particle Detail Low, Ambient Occlusion Off. They matter in smokes and fire.', 'Abbassa shader, particelle e occlusione', 'Dettaglio shader Basso, Dettaglio particelle Basso, Occlusione ambientale Off. Contano in fumo e fuoco.'),
+      step('Keep shadows on High', 'You see the shadow of an enemy before the enemy. It is worth the cost.', 'Tieni le ombre su Alto', 'Vedi l’ombra di un nemico prima del nemico. Vale il costo.'),
+      step('Turn on Reflex', 'NVIDIA Reflex Low Latency: Enabled.', 'Attiva Reflex', 'NVIDIA Reflex a bassa latenza: Attivato.'),
+      step('Measure with a workshop map', 'Search the workshop for “FPS benchmark”. The same scene each time shows small differences.', 'Misura con una mappa del Workshop', 'Cerca “FPS benchmark” nel Workshop. La stessa scena ogni volta mostra anche le piccole differenze.'),
+    ],
+  },
+  {
+    id: 'repair-game', topic: 'games', minutes: 10, words: 'repair verify files riparare verificare integrita file steam epic battle.net riot missing corrotti crash non parte',
+    title: ['Repair the files of a game', 'Riparare i file di un gioco'], gain: ['The first thing to try when one game crashes or does not start. You keep saves and settings.', 'La prima cosa da provare se un gioco crasha o non parte. Salvataggi e impostazioni restano.'],
+    steps: [
+      step('Steam', 'Right click on the game, Properties, Installed Files, Verify integrity of game files.', 'Steam', 'Tasto destro sul gioco, Proprietà, File installati, Verifica integrità dei file di gioco.'),
+      step('Epic Games', 'Library, the three dots under the game, Manage, Verify.', 'Epic Games', 'Libreria, i tre puntini sotto il gioco, Gestisci, Verifica.'),
+      step('Battle.net', 'The gear next to Play, Scan and Repair.', 'Battle.net', 'L’ingranaggio accanto a Gioca, Analizza e ripara.'),
+      step('Riot Client', 'Your picture at the top right, Settings, the game, Repair.', 'Riot Client', 'La tua immagine in alto a destra, Impostazioni, il gioco, Ripara.'),
+      step('Restart the PC and try', 'A repair can leave a file locked until the restart.', 'Riavvia il PC e prova', 'Una riparazione può lasciare un file bloccato fino al riavvio.'),
+    ],
+    help: [fix('It breaks again and again', 'Files that keep breaking point to unstable memory or a failing disk. Turn off XMP or EXPO for a day and see.', 'Si rompe di continuo', 'File che si rovinano sempre fanno pensare a memoria instabile o disco guasto. Disattiva XMP o EXPO per un giorno e guarda.')],
+  },
+]

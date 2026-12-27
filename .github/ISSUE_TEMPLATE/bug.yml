@@ -1,0 +1,19 @@
+name: Something is wrong
+description: A setting, a measurement or a guide that does not do what it says
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes: { label: What happened, description: What you pressed and what you expected }
+    validations: { required: true }
+  - type: input
+    id: version
+    attributes: { label: Version, description: "In Overhead: System, Windows, Privacy, terms and credits", placeholder: 0.10.0 }
+    validations: { required: true }
+  - type: input
+    id: windows
+    attributes: { label: Windows, placeholder: Windows 11 25H2 }
+    validations: { required: true }
+  - type: input
+    id: parts
+    attributes: { label: CPU and graphics card, placeholder: "Ryzen 5 5600X, RTX 3070" }

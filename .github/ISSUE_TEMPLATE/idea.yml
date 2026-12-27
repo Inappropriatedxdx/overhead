@@ -1,0 +1,11 @@
+name: Idea
+description: A new setting, guide, game or language
+labels: [enhancement]
+body:
+  - type: textarea
+    id: what
+    attributes: { label: What it does for a player }
+    validations: { required: true }
+  - type: textarea
+    id: proof
+    attributes: { label: How we know it helps, description: "A measurement or a page of the maker. Settings without a measurable effect stay out." }
