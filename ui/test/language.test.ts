@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict'
 import { readFileSync, readdirSync } from 'node:fs'
 import { test } from 'node:test'
+import { fileURLToPath } from 'node:url'
 import { ANSWERS, reply, title } from '../src/lib/answers.ts'
 import { ANSWERS_IT } from '../src/lib/answers.it.ts'
 import { IT } from '../src/lib/it.ts'
@@ -10,7 +11,7 @@ import { guideFor, netGuide } from '../src/lib/guides.ts'
 import { COMMON, TIPS } from '../src/lib/tips.ts'
 
 const files = (dir: string): string[] => readdirSync(dir, { withFileTypes: true }).flatMap((f) => (f.isDirectory() ? files(`${dir}/${f.name}`) : [`${dir}/${f.name}`]))
-const src = new URL('../src', import.meta.url).pathname
+const src = fileURLToPath(new URL('../src', import.meta.url))
 const missing = (texts: string[]) => texts.filter((x) => !(x in IT))
 
 test('every text in the interface has an Italian version', () => {
